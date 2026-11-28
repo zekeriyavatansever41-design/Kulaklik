@@ -56,3 +56,27 @@ Proje 5 fazda ilerler:
 
 ### Aktif faz
 **Faz 1 — Expo Go + Mock UI**
+
+---
+
+## 3. Proje Yapısı ve Komutlar
+
+```
+types/device.ts        Tek doğruluk kaynağı (tipler)
+services/              Mock profiller, simülasyon mantığı, okuma durumu (null ayrımı)
+store/useDeviceStore.ts Zustand store — UI yalnızca buradan okur/yazar
+app/                   Expo Router ekranları (Panel, Cihazlar, Bağlantı)
+components/            Sunum bileşenleri (native çağrı içermez)
+constants/             Tema ve etiketler
+__tests__/             Saf store/servis testleri (Jest)
+```
+
+```bash
+npx expo start          # Expo Go ile çalıştır
+npm test                # Jest testleri
+npx tsc --noEmit        # Tip kontrolü (her faz sonunda zorunlu)
+```
+
+- Expo paketleri `npx expo install` ile kurulur (sürümleri SDK ile hizalar).
+- UI metinlerinde iki "değer yok" durumu ayrıdır: `services/readingStatus.ts` içindeki
+  `UNSUPPORTED_TEXT` ("Bu kulaklık bu veriyi paylaşmıyor.") ve `NOT_READ_TEXT` ("Henüz veri alınmadı.").
